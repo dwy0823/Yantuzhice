@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研助手 · 技能答辩展示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f8fc;
+    color: #1f2d3d;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  .hero {
+    background: #fff;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 28px 24px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: #eaf3fc;
+    color: #2b6cb0;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 26px; color: #1a365d; margin-bottom: 8px; }
+  .hero p.desc { color: #4a5568; font-size: 14px; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px;
+    color: #2b6cb0;
+    background: #eaf3fc;
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+  .actions { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 20px;
+    border-radius: 10px;
+    transition: opacity .15s;
+  }
+  .btn:active { opacity: .8; }
+  .btn-primary { background: #3182ce; color: #fff; }
+  .btn-outline { background: #fff; color: #2b6cb0; border: 1.5px solid #3182ce; }
+  .qr-box {
+    background: #fff;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .qr-box h2 { font-size: 16px; color: #1a365d; margin-bottom: 4px; }
+  .qr-box p.tip { font-size: 12px; color: #718096; margin-bottom: 16px; }
+  .qr-box img { width: 200px; height: 200px; }
+  .steps {
+    background: #fff;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .steps h2 { font-size: 16px; color: #1a365d; margin-bottom: 8px; }
+  .steps ol { padding-left: 20px; }
+  .steps li { font-size: 14px; color: #4a5568; margin-bottom: 6px; }
+  .meta {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #a0aec0;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="badge">TeleAgent 技能 · 省赛答辩作品</span>
+    <h1>考研助手</h1>
+    <p class="desc">零基础考研规划与择校顾问：八项指标分批核查、降级交付、时间轴对齐，把一句模糊的"我想考研"变成可照着执行的完整规划。</p>
+    <div class="tags">
+      <span class="tag">冲稳保择校</span>
+      <span class="tag">八项硬指标核查</span>
+      <span class="tag">人话版名词词典</span>
+      <span class="tag">信息标注来源</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" id="btnPreview" href="#" target="_blank">在线预览答辩 PPT</a>
+    <a class="btn btn-primary" id="btnAgent" href="https://agent.teleai.com.cn/teleagent" target="_blank">打开 TeleAgent 网页版，体验我的技能</a>
+    <a class="btn btn-outline" id="btnDownload" href="#" target="_blank">下载 PPT 原件</a>
+  </div>
+
+  <div class="steps">
+    <h2>三步用上「考研助手」</h2>
+    <ol>
+      <li>点上方蓝色按钮打开 TeleAgent 网页版（手机可装 App，搜索 TeleAgent 即可）并登录</li>
+      <li>进入「技能广场」，搜索 <strong>考研助手</strong>（作者：用户SYSA7AEH）</li>
+      <li>点「安装」→「去对话」，说一句“我想考研但不知道考什么”即可体验</li>
+    </ol>
+  </div>
+
+  <div class="qr-box">
+    <h2>扫码即用</h2>
+    <p class="tip">手机扫描本页任意位置二维码，回到本页面</p>
+    <img src="qr.png" alt="本页二维码" onerror="this.style.display='none'; this.parentElement.querySelector('.tip').textContent='二维码将在部署后生成'">
+  </div>
+
+  <p class="meta">邓文燕 · 萍乡学院 数据科学与大数据技术专业 · 2024级</p>
+</div>
+
+<script>
+  // ====== 部署前必改：只需改这 2 个值 ======
+  const CONFIG = {
+    githubUser: "dwy0823",                // ← GitHub 用户名（已填）
+    repoName:   "Yantuzhice",              // ← 仓库名（已填，与 GitHub 仓库完全一致）
+    pptFile:    "考研助手Skill省赛答辩演示文稿.pptx"
+  };
+  // ==========================================
+
+  const pptOnlineUrl = "https://" + CONFIG.githubUser + ".github.io/" + encodeURIComponent(CONFIG.repoName) + "/" + encodeURIComponent(CONFIG.pptFile);
+  const officeViewer = "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(pptOnlineUrl);
+
+  document.getElementById("btnPreview").href = officeViewer;
+  document.getElementById("btnDownload").href = CONFIG.pptFile;
+</script>
+</body>
+</html>
